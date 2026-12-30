@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="jpGradLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141C4D" />
+      <stop offset="55%" stop-color="#0B478A" />
+      <stop offset="100%" stop-color="#0081C9" />
+    </linearGradient>
+    <linearGradient id="jpGradRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141C4D" />
+      <stop offset="55%" stop-color="#0B478A" />
+      <stop offset="100%" stop-color="#0081C9" />
+    </linearGradient>
+  </defs>
+  <!-- Left curved wing/tail of J -->
+  <path d="M12 58 C28 58 39 69 39 85 L39 94 C22 93 12 80 12 62 Z" fill="url(#jpGradLeft)" />
+  <!-- Right vertical bird-J body -->
+  <path d="M47 45 C47 30 58 21 73 21 L75 21 L75 68 C75 84 64 94 47 94 Z" fill="url(#jpGradRight)" />
+  <!-- Bird eye -->
+  <circle cx="63.5" cy="34.5" r="3.5" fill="#FFFFFF" />
+  <!-- Sky-cyan paper-plane beak/chevron -->
+  <path d="M58 18 L89 6 L78 36 L75 21 Z" fill="#12A7E0" />
+</svg>
