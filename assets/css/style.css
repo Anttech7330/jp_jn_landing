@@ -607,15 +607,15 @@ h1, h2, h3, h4, h5, h6 {
   body { padding-bottom: 56px; }
 
   .floating-contact-dock {
-    right: 6px;
-    gap: 6px;
-    padding: 6px;
+    right: 8px;
+    gap: 8px;
+    padding: 7px;
   }
 
   .dock-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1.02rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.28rem;
   }
 }
 
