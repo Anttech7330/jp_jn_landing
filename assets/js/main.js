@@ -21,8 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileOpenBtn = document.getElementById('mobileNavOpenBtn');
   const mobileCloseBtn = document.getElementById('mobileNavCloseBtn');
 
+  let mobileCloseTimer = null;
+
   const openMobileMenu = () => {
     if (!navbarCollapseEl) return;
+    if (mobileCloseTimer) {
+      clearTimeout(mobileCloseTimer);
+      mobileCloseTimer = null;
+    }
+    if (navbar) navbar.classList.add('mobile-menu-open');
     navbarCollapseEl.classList.add('is-open');
     if (mobileOpenBtn) mobileOpenBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
@@ -33,13 +40,20 @@ document.addEventListener('DOMContentLoaded', () => {
     navbarCollapseEl.classList.remove('is-open');
     if (mobileOpenBtn) mobileOpenBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (navbar) {
+      mobileCloseTimer = setTimeout(() => {
+        if (!navbarCollapseEl.classList.contains('is-open')) {
+          navbar.classList.remove('mobile-menu-open');
+        }
+      }, 380);
+    }
   };
 
   if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileMenu);
   if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
 
   if (navbarCollapseEl) {
-    navbarCollapseEl.querySelectorAll('.nav-link, [data-bs-toggle="modal"]').forEach((item) => {
+    navbarCollapseEl.querySelectorAll('.nav-link, .mobile-nav-brand, [data-bs-toggle="modal"]').forEach((item) => {
       item.addEventListener('click', closeMobileMenu);
     });
   }
@@ -61,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const city = (document.getElementById('cbCity')?.value || '').trim();
       const phase = document.getElementById('cbPhase')?.value || '';
 
-      const msg = `Hello JP&JN Tours and Travels, I want 141st Canton Fair 2027 package details.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ACity/Town: ${encodeURIComponent(city)}%0AFair Phase: ${encodeURIComponent(phase)}`;
+      const msg = `Hello JP&JN Tours and Travels, I would like details for the 141st Canton Fair 2027 packages.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ACity/Town: ${encodeURIComponent(city)}%0AFair Phase: ${encodeURIComponent(phase)}`;
       window.open(`https://wa.me/919875323585?text=${msg}`, '_blank', 'noopener,noreferrer');
 
       if (quickSuccess) quickSuccess.classList.remove('d-none');
