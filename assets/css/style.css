@@ -613,6 +613,37 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 20px !important;
   }
 
+  header li,
+  section li,
+  footer li,
+  .campaign-spotlight-card .row.small > [class*="col-"] {
+    font-size: 18px !important;
+  }
+
+  #guangzhou-tour p {
+    font-size: 18px !important;
+  }
+
+  #inclusions .inc-v2-body {
+    text-align: center;
+  }
+
+  #inclusions .inc-v2-card h5 {
+    font-size: 20px;
+  }
+
+  #faq .jp-accordion .accordion-button {
+    font-size: 20px;
+  }
+
+  #contact .branch-card {
+    text-align: center;
+  }
+
+  #contact .branch-card a[href^="tel:"] {
+    font-size: 20px;
+  }
+
   .floating-contact-dock {
     right: 8px;
     gap: 8px;
